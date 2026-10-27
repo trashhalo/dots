@@ -3,7 +3,6 @@
 ^/mise\.toml$
 ^/\.stow-local-ignore$
 ^/neovim
-^/elixir-ls
 ^/lua-
 ^/\.git$
 ^/\.gitignore$

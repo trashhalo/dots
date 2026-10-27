@@ -3,6 +3,7 @@ go = "latest"
 node = "24.11.0"
 bun = "latest"
 usage = "latest"
+tree-sitter = "latest"
 
 [settings]
 experimental = true

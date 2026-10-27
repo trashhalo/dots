@@ -19,8 +19,6 @@ return {
 						icon = '󰒋'
 					})
 					local search = MiniStatusline.section_searchcount({ trunc_width = 75 })
-					local ok_acp, acp_status = pcall(require, "acp.features.statusline")
-					local claude = ok_acp and acp_status.section() or ""
 
 					return MiniStatusline.combine_groups({
 						{ hl = mode_hl,                 strings = { mode } },
@@ -28,7 +26,6 @@ return {
 						'%<', -- Mark general truncate point
 						{ hl = 'MiniStatuslineFilename', strings = { filename } },
 						'%=', -- End left alignment
-						{ hl = 'AcpStatusline',          strings = { claude } },
 						{ hl = 'MiniStatuslineFileinfo', strings = { fileinfo } },
 						{ hl = mode_hl,                  strings = { search } },
 					})
@@ -57,7 +54,6 @@ return {
             highlight MiniStatuslineFilename guifg=#cdd6f4 guibg=#1e1e2e
             highlight MiniStatuslineFileinfo guifg=#cdd6f4 guibg=#313244
             highlight MiniStatuslineInactive guifg=#6c7086 guibg=#1e1e2e
-            highlight AcpStatusline guifg=#fab387 guibg=#313244 gui=bold
         ]])
 	end,
 	dependencies = {

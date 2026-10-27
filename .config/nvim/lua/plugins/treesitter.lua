@@ -5,9 +5,6 @@ return {
 	config = function()
 		require("tree-sitter-manager").setup({
 			ensure_installed = {
-				"elixir",
-				"eex",
-				"heex",
 				"lua",
 				"markdown",
 				"markdown_inline",
@@ -25,8 +22,6 @@ return {
 
 		vim.filetype.add({
 			extension = {
-				["md.eex"] = "markdown.eex",
-				["html.heex"] = "html.heex",
 				["md.tmpl"] = "markdown.gotexttmpl",
 			},
 		})

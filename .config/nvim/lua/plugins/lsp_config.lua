@@ -50,32 +50,6 @@ return {
 		lspconfig.terraformls.setup {}
 		lspconfig.templ.setup {}
 
-		-- Use Neovim 0.11's built-in LSP config for ElixirLS
-		vim.lsp.config('elixirls', {
-			cmd = { '/opt/homebrew/bin/elixir-ls' },
-			root_markers = { 'mix.exs', '.git' },
-			filetypes = { 'elixir', 'eelixir', 'heex' },
-			settings = {
-				elixirLS = {
-					autoBuild = true,
-					dialyzerEnabled = false,
-					suggestSpecs = false,
-				}
-			},
-		})
-
-		-- Hook up lsp-format for ElixirLS
-		vim.api.nvim_create_autocmd("LspAttach", {
-			callback = function(args)
-				local client = vim.lsp.get_client_by_id(args.data.client_id)
-				if client and client.name == "elixirls" then
-					lsp_format.on_attach(client, args.buf)
-				end
-			end,
-		})
-
-		vim.lsp.enable('elixirls')
-
 		lspconfig.buf_ls.setup {
 			on_attach = lsp_format.on_attach
 		}

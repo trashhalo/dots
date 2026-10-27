@@ -2,9 +2,6 @@
 -- Kept separate from lua/plugins/ so terminal nvim doesn't double-load them.
 
 local parsers = {
-	"elixir",
-	"eex",
-	"heex",
 	"lua",
 	"markdown",
 	"markdown_inline",
@@ -32,8 +29,6 @@ return {
 
 			vim.filetype.add({
 				extension = {
-					["md.eex"] = "markdown.eex",
-					["html.heex"] = "html.heex",
 					["md.tmpl"] = "markdown.gotexttmpl",
 				},
 			})

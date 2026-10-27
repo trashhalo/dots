@@ -1,4 +1,3 @@
-elixir-ls*
 lua-*
 neovim/
 .config/nvim/nvim/lazy/*
