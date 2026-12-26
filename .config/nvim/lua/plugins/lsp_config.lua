@@ -10,11 +10,9 @@ return {
 		"lukas-reineke/lsp-format.nvim"
 	},
 	config = function()
-		local lspconfig = require('lspconfig')
-		local util = require('lspconfig.util')
 		local lsp_format = require('lsp-format')
 		lsp_format.setup {}
-		lspconfig.lua_ls.setup {
+		vim.lsp.config('lua_ls', {
 			settings = {
 				Lua = {
 					diagnostics = {
@@ -23,8 +21,8 @@ return {
 				}
 			},
 			on_attach = lsp_format.on_attach
-		}
-		lspconfig.yamlls.setup {
+		})
+		vim.lsp.config('yamlls', {
 			capabilities = capabilities,
 			settings = {
 				yaml = {
@@ -41,25 +39,33 @@ return {
 					}
 				}
 			}
-		}
-		lspconfig.ts_ls.setup {}
-		lspconfig.tailwindcss.setup {
+		})
+		vim.lsp.config('tailwindcss', {
 			filetypes = { "html", "css", "scss", "javascript", "javascriptreact", "typescript", "typescriptreact", "templ" },
 			init_options = { userLanguages = { templ = "html" } },
-		}
-		lspconfig.terraformls.setup {}
-		lspconfig.templ.setup {}
+		})
 
-		lspconfig.buf_ls.setup {
+		vim.lsp.config('ts_ls', {
+			init_options = {
+				tsserver = {
+					-- used when a project has no node_modules; mise installs it
+					fallbackPath = vim.fs.normalize("~/.local/share/mise/installs/npm-typescript/5.9/node_modules/typescript/lib"),
+				},
+			},
+		})
+
+		vim.lsp.config('buf_ls', {
 			on_attach = lsp_format.on_attach
-		}
+		})
+
+		vim.lsp.enable({ 'lua_ls', 'yamlls', 'ts_ls', 'tailwindcss', 'terraformls', 'templ', 'buf_ls' })
 
 		-- Disable semantic tokens for protobuf files
 		vim.api.nvim_create_autocmd("LspAttach", {
 			callback = function(args)
 				local client = vim.lsp.get_client_by_id(args.data.client_id)
 				local bufnr = args.buf
-				local ft = vim.api.nvim_buf_get_option(bufnr, "filetype")
+				local ft = vim.bo[bufnr].filetype
 				if ft == "proto" and client and client.server_capabilities.semanticTokensProvider then
 					client.server_capabilities.semanticTokensProvider = nil
 				end

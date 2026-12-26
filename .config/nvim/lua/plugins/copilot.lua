@@ -7,6 +7,6 @@ return {
 		vim.g.copilot_assume_mapped = true
 		vim.g.copilot_tab_fallback = ""
 		vim.cmd([[inoremap <silent><expr> <C-e> copilot#Accept("")]])
-		vim.cmd([[inoremap <silent><expr> <C-l> <Plug>(copilot-accept-line)]])
+		vim.cmd([[inoremap <silent><expr> <C-l> copilot#AcceptLine("")]])
 	end,
 }

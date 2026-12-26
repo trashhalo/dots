@@ -6,10 +6,8 @@ return {
 	-- Also load when entering the vault, so commands like :Obsidian work
 	-- without needing a markdown buffer first.
 	event = {
-		"BufReadPre " .. vim.fn.expand("~/dev/notes_2_0") .. "/**.md",
-		"BufNewFile " .. vim.fn.expand("~/dev/notes_2_0") .. "/**.md",
-		"BufReadPre " .. vim.fn.expand("~/dev/compliance") .. "/**.md",
-		"BufNewFile " .. vim.fn.expand("~/dev/compliance") .. "/**.md",
+		"BufReadPre " .. vim.fn.expand("~/Documents/notes") .. "/**.md",
+		"BufNewFile " .. vim.fn.expand("~/Documents/notes") .. "/**.md",
 	},
 	dependencies = {
 		"nvim-lua/plenary.nvim",
@@ -30,7 +28,7 @@ return {
 		{ "<leader>ng", "<cmd>Obsidian tags<cr>",         desc = "Obsidian: tags" },
 		-- Follow link / go back work in any vault buffer.
 		{ "gf",         function()
-			if require("obsidian").util.cursor_on_markdown_link() then
+			if require("obsidian.api").cursor_link() then
 				return "<cmd>Obsidian follow_link<cr>"
 			end
 			return "gf"
@@ -38,25 +36,24 @@ return {
 	},
 	opts = {
 		workspaces = {
-			{ name = "notes_2_0", path = "~/dev/notes_2_0" },
-			{ name = "compliance", path = "~/dev/compliance" },
+			{ name = "notes", path = "~/Documents/notes" },
 		},
 		daily_notes = {
 			folder = "Areas/Daily",
 			date_format = "%Y-%m-%d",
 		},
 		completion = {
-			nvim_cmp = true,
 			min_chars = 2,
 		},
-		picker = { name = "snacks.pick" },
+		picker = { name = "snacks.picker" },
+		legacy_commands = false,
 		new_notes_location = "current_dir",
-		preferred_link_style = "markdown",
+		link = { style = "markdown" },
 		-- We already render markdown via render-markdown.nvim — disable the
 		-- plugin's own concealing/UI so they don't fight.
 		ui = { enable = false },
 		attachments = {
-			img_folder = "Resources/_attachments",
+			folder = "Resources/_attachments",
 		},
 	},
 }

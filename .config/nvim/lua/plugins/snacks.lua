@@ -46,19 +46,6 @@ return {
 								mode = { "n", "i" },
 								desc = "Vertical split and stay",
 							},
-							["<C-y>"] = {
-								function(picker)
-									local items = picker:selected({ fallback = true })
-									for _, item in ipairs(items) do
-										if item.file then
-											vim.cmd("ClaudeCodeAdd " .. vim.fn.fnameescape(item.file))
-										end
-									end
-									picker:close()
-								end,
-								mode = { "n", "i" },
-								desc = "Send to Claude Code",
-							},
 						},
 					},
 				},
@@ -101,7 +88,6 @@ return {
 			{ "<leader>jsr", function() snacks.picker.resume() end,                desc = "Search Resume" },
 
 			-- LSP related (can be triggered with standard gd, gr, etc.)
-			{ "gd",          function() snacks.picker.lsp_definitions() end,       desc = "Goto Definition" },
 			{ "gr",          function() snacks.picker.lsp_references() end,        desc = "Goto References" },
 			{ "gI",          function() snacks.picker.lsp_implementations() end,   desc = "Goto Implementation" },
 

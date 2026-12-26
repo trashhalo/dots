@@ -4,6 +4,17 @@ node = "24.11.0"
 bun = "latest"
 usage = "latest"
 tree-sitter = "latest"
+ripgrep = "latest"
+lua-language-server = "latest"
+terraform-ls = "latest"
+buf = "latest"
+"aqua:a-h/templ" = "latest"
+"npm:yaml-language-server" = "latest"
+# TypeScript 7 has no tsserver, which typescript-language-server runs
+"npm:typescript" = "5.9"
+"npm:typescript-language-server" = "latest"
+"npm:@tailwindcss/language-server" = "latest"
+"npm:@fsouza/prettierd" = "latest"
 
 [settings]
 experimental = true
