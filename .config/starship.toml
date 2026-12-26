@@ -1,7 +1,7 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 palette = "gruvbox" # !! This feature depends on `starship` >= v1.11.0
 
-format = "$kubernetes$directory$git_branch$git_state$git_status$aws${custom.aws_sso}$terraform$line_break$character"
+format = "$kubernetes$gcloud$directory$git_branch$git_state$git_status$terraform$line_break$character"
 
 [kubernetes]
 symbol = "⛵ "
@@ -21,17 +21,7 @@ disabled = true
 [python]
 disabled = true
 [gcloud]
-disabled = true
-[aws]
-format = 'on [$symbol$profile]($style) '
-style = 'bold yellow'
-symbol = '☁️ '
-
-[custom.aws_sso]
-command = 'find ~/.aws/sso/cache -name "*.json" -mmin -480 2>/dev/null | grep -q . && echo "✓" || echo "🟧❌ sso login"'
-when = "true"
-format = " $output"
-style = "bold yellow"
+disabled = false
 [git_branch]
 disabled = false
 [git_status]

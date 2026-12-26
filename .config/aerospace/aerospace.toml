@@ -165,7 +165,7 @@ run = 'move-node-to-workspace 3'
 
 [[on-window-detected]]
 if.app-id = 'com.electron.gitify'
-run = ['layout floating', 'move-node-to-workspace 2']
+run = 'layout floating'
 
 [[on-window-detected]]
 if.app-id = 'com.getcubo.app'

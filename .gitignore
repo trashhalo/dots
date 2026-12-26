@@ -9,3 +9,4 @@ direnv/allow
 *.lance
 **/__pycache__
 *.html
+.config/zed/prompts/
